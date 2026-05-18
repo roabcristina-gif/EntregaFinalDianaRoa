@@ -112,6 +112,17 @@ main section .imagenes img {
   border-radius: 15px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
+main section .imagenes1 {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+main section .imagenes1 img {
+  width: 50%;
+  max-width: 180px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
 
 footer {
   background-color: #4e342e;
