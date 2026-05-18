@@ -1,0 +1,242 @@
+// VARIABLES
+$color-principal: #4e342e;
+$color-secundario: #8d6e63;
+$color-fondo: #f5f0e6;
+$color-texto: #2c2c2c;
+$color-blanco: #ffffff;
+$sombra: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+// RESET
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// BODY
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: $color-fondo;
+  color: $color-texto;
+  line-height: 1.6;
+}
+
+// NAVBAR
+nav {
+  background-color: $color-principal;
+  padding: 15px 0;
+
+  ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    li {
+      a {
+        text-decoration: none;
+        color: $color-blanco;
+        font-weight: bold;
+        transition: 0.3s;
+
+        &:hover {
+          color: #ffd54f;
+        }
+      }
+    }
+  }
+}
+
+// HEADER
+header {
+  background: linear-gradient(rgba(0, 0, 0, 0.5),
+      rgba(0, 0, 0, 0.5)),
+    url("../assets/galeria/Cafedemitierra.png") center/cover no-repeat;
+
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  .encabezado {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: $sombra;
+
+    .tituloprincipal {
+      color: $color-principal;
+      font-size: 2rem;
+    }
+  }
+}
+
+// ANIMACIÓN DEL ENCABEZADO
+@keyframes entradaTitulo {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.8);
+  }
+
+  60% {
+    transform: translateY(10px) scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.encabezado {
+  animation: entradaTitulo 2s ease-out;
+}
+
+
+// MAIN
+main {
+  padding: 30px;
+
+  section {
+    max-width: 1000px;
+    margin: auto;
+    background-color: $color-blanco;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: $sombra;
+
+    h2 {
+      color: $color-principal;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    a {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: $color-secundario;
+      font-weight: bold;
+
+      a {
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: $color-principal;
+    transform: translateX(.3125rem);
+  }
+}
+    }
+
+    p {
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .imagenes {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+
+      img {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 15px;
+        box-shadow: $sombra;
+      }
+    }
+  }
+}
+
+// FOOTER
+footer {
+  background-color: $color-principal;
+  color: $color-blanco;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+
+  h4 {
+    margin-bottom: 10px;
+  }
+
+  img {
+    width: 80px;
+    height: auto;
+    margin-top: 10px;
+    animation: flotarCafe 2.5s ease-in-out infinite;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// ANIMACIÓN PARA IMAGEN DEL FOOTER
+@keyframes flotarCafe {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+footer {
+  img {
+    width: 80px; // reduce tamaño
+    height: auto;
+    margin-top: 10px;
+    animation: flotarCafe 2.5s ease-in-out infinite;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+
+// RESPONSIVE
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header {
+    height: 250px;
+
+    .tituloprincipal {
+      font-size: 1.5rem;
+    }
+  }
+
+  main section {
+    padding: 20px;
+  }
+}
+
+//AUDIO
+.audio-cafe {
+  text-align: center;
+  margin-top: 20px;
+
+  h3 {
+    color: #4e342e;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+  }
+
+  audio {
+    width: 280px;
+    border-radius: 20px;
+  }
+}
